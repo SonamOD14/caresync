@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:caresync/pages/dashboard_page.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../app.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/custom_text_field.dart';
@@ -13,17 +15,6 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
-
-  // Logic is kept here, outside the UI code
-  void login() {
-    if (emailController.text.isEmpty || passwordController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please fill in all fields')),
-      );
-      return;
-    }
-    Navigator.pushReplacementNamed(context, '/dashboard');
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,13 +56,23 @@ class _LoginPageState extends State<LoginPage> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () {},
-                  child: const Text('Forgot Password?',
-                      style: TextStyle(color: primaryColor)),
+                  child: const Text(
+                    'Forgot Password?',
+                    style: TextStyle(color: primaryColor),
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
 
-              CustomButton(text: 'Log In', onPressed: login),
+              CustomButton(
+                text: 'Log In',
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => DashboardPage()),
+                  );
+                },
+              ),
               const SizedBox(height: 24),
 
               // "Or continue with" divider
@@ -80,8 +81,10 @@ class _LoginPageState extends State<LoginPage> {
                   Expanded(child: Divider()),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 12),
-                    child: Text('Or continue with',
-                        style: TextStyle(color: Colors.black54)),
+                    child: Text(
+                      'Or continue with',
+                      style: TextStyle(color: Colors.black54),
+                    ),
                   ),
                   Expanded(child: Divider()),
                 ],
@@ -91,10 +94,13 @@ class _LoginPageState extends State<LoginPage> {
               // Google button
               OutlinedButton.icon(
                 onPressed: () {},
-                icon: Image.asset('assets/images/google.png', width: 20),
-                label: const Text('Google', style: TextStyle(color: Colors.black)),
+
+                label: const Text(
+                  'Google',
+                  style: TextStyle(color: Colors.black),
+                ),
                 style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(140, 48),
+                  minimumSize: const Size(double.infinity, 48),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -112,7 +118,9 @@ class _LoginPageState extends State<LoginPage> {
                     child: const Text(
                       'Sign Up',
                       style: TextStyle(
-                          color: primaryColor, fontWeight: FontWeight.bold),
+                        color: primaryColor,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],

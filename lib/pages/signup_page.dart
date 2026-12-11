@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:caresync/pages/dashboard_page.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../app.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/custom_text_field.dart';
@@ -16,25 +18,6 @@ class _SignupPageState extends State<SignupPage> {
   final passwordController = TextEditingController();
   final confirmController = TextEditingController();
   bool agreed = false;
-
-  void showMessage(String text) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
-  }
-
-  // Simple checks before creating the account
-  void signup() {
-    if (nameController.text.isEmpty ||
-        emailController.text.isEmpty ||
-        passwordController.text.isEmpty) {
-      showMessage('Please fill in all fields');
-    } else if (passwordController.text != confirmController.text) {
-      showMessage('Passwords do not match');
-    } else if (!agreed) {
-      showMessage('Please accept the Terms & Privacy Policy');
-    } else {
-      Navigator.pushNamedAndRemoveUntil(context, '/dashboard', (route) => false);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,13 +44,13 @@ class _SignupPageState extends State<SignupPage> {
 
               CustomTextField(
                 label: 'Full Name',
-                hint: 'Dr. Jordan Patel',
+                hint: 'sonam DAI',
                 icon: Icons.person_outline,
                 controller: nameController,
               ),
               CustomTextField(
                 label: 'Email Address',
-                hint: 'jordan.patel@clinic.org',
+                hint: 'hamsikkk@clinic.org',
                 icon: Icons.email_outlined,
                 controller: emailController,
               ),
@@ -97,13 +80,17 @@ class _SignupPageState extends State<SignupPage> {
                   const Text('I agree to the '),
                   const Text('Terms', style: TextStyle(color: primaryColor)),
                   const Text(' & '),
-                  const Text('Privacy Policy',
-                      style: TextStyle(color: primaryColor)),
+                  const Text(
+                    'Privacy Policy',
+                    style: TextStyle(color: primaryColor),
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
 
-              CustomButton(text: 'Create Account', onPressed: signup),
+              CustomButton(text: 'Create Account', onPressed: (){
+                Navigator.push(context, MaterialPageRoute(builder: (context) => DashboardPage()));
+              }),
               const SizedBox(height: 24),
               const Divider(),
               const SizedBox(height: 16),
@@ -118,7 +105,9 @@ class _SignupPageState extends State<SignupPage> {
                     child: const Text(
                       'Log In',
                       style: TextStyle(
-                          color: primaryColor, fontWeight: FontWeight.bold),
+                        color: primaryColor,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],

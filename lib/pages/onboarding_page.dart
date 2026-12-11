@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../app.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/onboarding_content.dart';
@@ -20,20 +21,17 @@ class _OnboardingPageState extends State<OnboardingPage> {
     {
       'image': 'assets/images/onboarding1.png',
       'title': 'Organize your workflow with clarity',
-      'description':
-          'Keep patient notes, schedules, and daily tasks structured in one calm, reliable workspace.',
+      'description': 'Keep patient notes, schedules, and daily tasks structured in one calm, reliable workspace.',
     },
     {
       'image': 'assets/images/onboarding2.png',
       'title': 'Smart tracking at full speed',
-      'description':
-          'Monitor your vitals, daily progress, and clinical milestones in real time with zero-latency updates.',
+      'description': 'Track daily milestones, review care plans, and celebrate every step forward with clarity.',
     },
     {
       'image': 'assets/images/onboarding3.png',
       'title': 'Reach Your Health Goals',
-      'description':
-          'Track daily milestones, review care plans, and celebrate every step forward with clarity.',
+      'description': 'Monitor your vitals, daily progress, and clinical milestones in real time with zero-latency updates.',
     },
   ];
 
@@ -65,7 +63,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
               alignment: Alignment.topRight,
               child: TextButton(
                 onPressed: goToLogin,
-                child: const Text('Skip', style: TextStyle(color: Colors.black)),
+                child: const Text(
+                  'Skip',
+                  style: TextStyle(color: Colors.black),
+                ),
               ),
             ),
 
