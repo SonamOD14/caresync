@@ -1,7 +1,7 @@
 import 'package:caresync/pages/dashboard_page.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../app.dart';
+import '../app.dart' hide primaryColor;
 import '../widgets/custom_button.dart';
 import '../widgets/custom_text_field.dart';
 
