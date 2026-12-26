@@ -132,7 +132,113 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   // Quick actions
-  
+  Widget _buildQuickActions() {
+    final actions = [
+      (Icons.upload_file, 'Upload\nReport'),
+      (Icons.edit_document, 'Add Rx'),
+      (Icons.calendar_month, 'Log Visit'),
+      (Icons.share, 'Share'),
+    ];
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: actions.map((action) {
+        return Column(
+          children: [
+            Container(
+              width: 76,
+              height: 76,
+              decoration: BoxDecoration(
+                color: const Color(0xFF82EBDD),
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Icon(
+                action.$1,
+                size: 35,
+                color: primaryColor,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              action.$2,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        );
+      }).toList(),
+    );
+  }
+
+  // Appointment
+  Widget _buildAppointmentCard() {
+    return _buildCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'NEXT APPOINTMENT',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF555555),
+                ),
+              ),
+              _statusBadge(Icons.notifications_active, 'Reminder On'),
+            ],
+          ),
+          const SizedBox(height: 25),
+          const Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Dr. Sarah Chen',
+                      style: TextStyle(
+                        fontSize: 23,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF172536),
+                      ),
+                    ),
+                    SizedBox(height: 12),
+                    Text(
+                      'Cardiologist · Metro Heart Clinic',
+                      style: TextStyle(fontSize: 16),
+                    ),
+                    SizedBox(height: 16),
+                    Row(
+                      children: [
+                        Icon(Icons.calendar_today,
+                            color: primaryColor, size: 22),
+                        SizedBox(width: 10),
+                        Text(
+                          'Tomorrow, 10:30 AM',
+                          style: TextStyle(
+                            color: primaryColor,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.medical_services,
+                  color: primaryColor, size: 38),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   // Medication section
   Widget _buildMedicationSection() {
     final takenCount = medicationTaken.where((e) => e).length;
