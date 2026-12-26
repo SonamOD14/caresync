@@ -109,7 +109,70 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
-  
+  // Search bar
+  Widget _buildSearchBar() {
+    return TextField(
+      decoration: InputDecoration(
+        hintText: 'Search records, prescriptions, doctors...',
+        hintStyle: const TextStyle(color: Colors.grey),
+        prefixIcon: const Icon(Icons.search, size: 30),
+        filled: true,
+        fillColor: Colors.white,
+        contentPadding: const EdgeInsets.symmetric(vertical: 18),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(22),
+          borderSide: const BorderSide(color: Color(0xFFCCCCCC)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(22),
+          borderSide: const BorderSide(color: Color(0xFFCCCCCC)),
+        ),
+      ),
+    );
+  }
+
+  // Quick actions
+  Widget _buildQuickActions() {
+    final actions = [
+      (Icons.upload_file, 'Upload\nReport'),
+      (Icons.edit_document, 'Add Rx'),
+      (Icons.calendar_month, 'Log Visit'),
+      (Icons.share, 'Share'),
+    ];
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: actions.map((action) {
+        return Column(
+          children: [
+            Container(
+              width: 76,
+              height: 76,
+              decoration: BoxDecoration(
+                color: const Color(0xFF82EBDD),
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Icon(
+                action.$1,
+                size: 35,
+                color: primaryColor,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              action.$2,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        );
+      }).toList(),
+    );
+  }
+
   // Appointment
   Widget _buildAppointmentCard() {
     return _buildCard(
