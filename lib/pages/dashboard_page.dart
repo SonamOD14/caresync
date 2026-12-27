@@ -238,7 +238,6 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
     );
   }
-
   // Medication section
   Widget _buildMedicationSection() {
     final takenCount = medicationTaken.where((e) => e).length;
@@ -339,7 +338,6 @@ class _DashboardPageState extends State<DashboardPage> {
       ],
     );
   }
-
   // Recent records
   Widget _buildRecordsSection() {
     final records = [
@@ -388,7 +386,6 @@ class _DashboardPageState extends State<DashboardPage> {
           child: Column(
             children: List.generate(records.length, (index) {
               final record = records[index];
-
               return Column(
                 children: [
                   Padding(
