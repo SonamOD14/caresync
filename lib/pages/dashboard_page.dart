@@ -436,7 +436,6 @@ class _DashboardPageState extends State<DashboardPage> {
       ],
     );
   }
-
   // Reusable card
   Widget _buildCard({
     required Widget child,
@@ -453,7 +452,6 @@ class _DashboardPageState extends State<DashboardPage> {
       child: child,
     );
   }
-
   // Reusable icon box
   Widget _iconBox(IconData icon, {double size = 60}) {
     return Container(
@@ -466,7 +464,6 @@ class _DashboardPageState extends State<DashboardPage> {
       child: Icon(icon, color: primaryColor, size: 30),
     );
   }
-
   // Status badge
   Widget _statusBadge(IconData icon, String label) {
     return Container(
@@ -490,7 +487,6 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
     );
   }
-
   // Bottom navigation
   Widget _buildBottomNavigation() {
     final items = [
