@@ -1,5 +1,6 @@
-import 'package:caresync/pages/dashboard_page.dart';
+
 import 'package:material_ui/material_ui.dart';
+import 'navigation_page.dart';
 
 const _teal = Color(0xFF34736E);
 const _ink = Color(0xFF0F1B2D);
@@ -32,7 +33,7 @@ class _LoginPageState extends State<LoginPage> {
     }
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => DashboardPage()),
+      MaterialPageRoute(builder: (context) => const NavigationPage()),
     );
   }
 

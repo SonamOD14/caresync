@@ -1,5 +1,6 @@
-import 'package:caresync/pages/dashboard_page.dart';
+
 import 'package:material_ui/material_ui.dart';
+import 'navigation_page.dart';
 
 import 'login_page.dart' show GridPainter;
 
@@ -49,7 +50,7 @@ class _SignupPageState extends State<SignupPage> {
     }
     Navigator.pushAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (context) => DashboardPage()),
+      MaterialPageRoute(builder: (context) => const NavigationPage()),
       (route) => false,
     );
   }

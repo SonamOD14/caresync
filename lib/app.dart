@@ -3,7 +3,7 @@ import 'pages/splash_page.dart';
 import 'pages/onboarding_page.dart';
 import 'pages/login_page.dart';
 import 'pages/signup_page.dart';
-import 'pages/dashboard_page.dart';
+import 'pages/navigation_page.dart';
 
 // Main brand color used across the whole app
 const Color primaryColor = Color(0xFF00937E);
@@ -19,7 +19,8 @@ class CareSyncApp extends StatelessWidget {
       theme: ThemeData(
         colorSchemeSeed: primaryColor,
         scaffoldBackgroundColor: Colors.white,
-      ),
+        fontFamily: 'Inter',
+),
       // First page shown when the app opens
       initialRoute: '/',
       // All the pages of the app, each with a name
@@ -28,7 +29,7 @@ class CareSyncApp extends StatelessWidget {
         '/onboarding': (context) => const OnboardingPage(),
         '/login': (context) => const LoginPage(),
         '/signup': (context) => const SignupPage(),
-        '/dashboard': (context) => const DashboardPage(),
+        '/dashboard': (context) => const NavigationPage(),
       },
     );
   }
