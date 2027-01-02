@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-// A reusable input box with a label on top.
-// If isPassword is true, it hides the text and shows an eye button.
+// A reusable input box with a label on top.    
+//// If isPassword is true, it hides the text and shows an eye button.
 class CustomTextField extends StatefulWidget {
   final String label;
   final String hint;
